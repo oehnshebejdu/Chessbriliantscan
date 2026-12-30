@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#262522">
+<title>Chess Brilliant Scanner</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><img src="icon.svg" alt="" width="56" height="56"><h1>Chess Brilliant Scanner</h1></header>
+  <form id="form">
+    <label for="user">Usuário do Chess.com</label>
+    <input id="user" required autocapitalize="none" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9_\-]{2,30}">
+    <div class="row">
+      <label>Partidas por vez
+        <select id="limit"><option>10</option><option selected>25</option><option>50</option><option>100</option><option value="0">Todas</option></select>
+      </label>
+      <label>Análise
+        <select id="depth"><option value="10">Rápida</option><option value="12" selected>Normal</option><option value="15">Forte (lenta)</option></select>
+      </label>
+    </div>
+    <button id="scan">Escanear conta</button>
+    <button type="button" id="stop" class="ghost" hidden>Parar e salvar</button>
+  </form>
+
+  <section id="progress" hidden aria-live="polite"><progress id="bar" max="1" value="0"></progress><p id="status"></p></section>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="result" hidden>
+    <div class="profile"><img id="avatar" alt=""><h2 id="name"></h2></div>
+    <div class="hero"><img src="icon.svg" alt="" width="44" height="44"><strong id="total">0</strong><span>brilhantes estimados</span></div>
+    <dl>
+      <div><dt>Partidas analisadas</dt><dd id="done">0</dd></div>
+      <div><dt>Partidas disponíveis</dt><dd id="avail">0</dd></div>
+      <div><dt>Média por partida</dt><dd id="avg">0</dd></div>
+      <div><dt>Última partida analisada</dt><dd id="last">-</dd></div>
+    </dl>
+    <p class="note">Estimativa própria com Stockfish. Não é a contagem oficial do Chess.com e vale apenas para as partidas analisadas.</p>
+    <div class="row"><button id="share">Compartilhar</button><button id="reset" class="ghost">Apagar análise</button></div>
+    <h3>Lances encontrados</h3>
+    <ul id="moves"></ul>
+  </section>
+
+  <section><h3>Análises recentes</h3><ul id="history"></ul></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
